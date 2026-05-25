@@ -1,0 +1,15 @@
+# FluidProxy — ESP32-S3 N16R8 (16 MB flash)
+# Pas d'OTA — partition app unique + LittleFS réduit
+#
+# Name,     Type, SubType, Offset,   Size
+nvs,        data, nvs,     0x9000,   0x6000
+phy_init,   data, phy,     0xf000,   0x1000
+factory,    app,  factory, 0x10000,  0x400000
+spiffs,     data, spiffs,  0x410000, 0x200000
+#
+# Layout :
+#   nvs      24 KB  @ 0x09000
+#   phy_init  4 KB  @ 0x0f000
+#   app       4 MB  @ 0x10000
+#   spiffs    2 MB  @ 0x410000  (label "spiffs" = nom attendu par Arduino LittleFS)
+#   (inutilisé  10 MB tail)

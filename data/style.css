@@ -1,0 +1,452 @@
+/* FluidNCPad — style.css */
+
+:root {
+  --bg:      #12141c;
+  --surface: #1a1d2e;
+  --border:  #2a3050;
+  --accent:  #e05a5a;
+  --text:    #e0e4f0;
+  --muted:   #7080a0;
+  --ok:      #4cbb6a;
+  --warn:    #f0a030;
+  --input-bg:#0e1018;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 14px;
+}
+
+/* ── Header ─────────────────────────────────────────────────── */
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  flex: 1;
+  min-width: 0;
+}
+
+header h1 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+#statusbar {
+  display: flex;
+  gap: 12px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  flex-wrap: wrap;
+  align-items: center;
+}
+#statusbar .ok   { color: var(--ok); }
+#statusbar .warn { color: var(--warn); }
+#statusbar .err  { color: var(--accent); }
+#st-key { color: var(--warn); font-style: italic; }
+
+.header-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-shrink: 0;
+}
+.header-actions button {
+  padding: 5px 12px;
+  font-size: 0.8rem;
+}
+
+/* Save button — dirty state */
+#btn-save.dirty {
+  background: var(--warn);
+  color: #000;
+}
+#btn-save.dirty::after {
+  content: ' ●';
+  font-size: 0.6rem;
+  vertical-align: super;
+}
+
+/* Restart button — reboot required state */
+#btn-reboot.needs-reboot {
+  background: var(--warn);
+  color: #000;
+}
+
+/* ── Reboot banner ───────────────────────────────────────────── */
+.reboot-banner {
+  background: #2a1e00;
+  border-bottom: 1px solid var(--warn);
+  color: var(--warn);
+  padding: 7px 16px;
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.reboot-banner button {
+  padding: 3px 12px;
+  font-size: 0.78rem;
+  background: var(--warn);
+  color: #000;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* ── Nav ─────────────────────────────────────────────────────── */
+nav {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  overflow-x: auto;
+}
+.tab {
+  padding: 11px 18px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+.tab:hover { color: var(--text); }
+.tab.active {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+
+/* ── Main / Panels ───────────────────────────────────────────── */
+main {
+  padding: 20px;
+  max-width: 620px;
+}
+.panel { display: none; }
+.panel.active { display: block; }
+
+h2 {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 14px;
+}
+
+/* ── Fieldset ────────────────────────────────────────────────── */
+fieldset {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 14px 14px;
+  margin-bottom: 12px;
+}
+legend {
+  color: var(--muted);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0 6px;
+}
+
+/* ── Labels / Inputs ─────────────────────────────────────────── */
+label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 9px 0;
+  font-size: 0.85rem;
+}
+label > span:first-child {
+  min-width: 110px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+label input[type="text"],
+label input[type="password"],
+label input[type="number"] {
+  flex: 1;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  padding: 5px 9px;
+  font-size: 0.85rem;
+  outline: none;
+  transition: border-color 0.15s;
+}
+label input:focus { border-color: var(--accent); }
+label input.mono  { font-family: monospace; }
+label input[type="range"] { flex: 1; accent-color: var(--accent); }
+label input[type="checkbox"] {
+  width: 15px; height: 15px;
+  accent-color: var(--accent);
+}
+.val  { min-width: 28px; text-align: right; color: var(--muted); font-size: 0.8rem; }
+.unit { color: var(--muted); font-size: 0.78rem; }
+
+/* ── Hint ────────────────────────────────────────────────────── */
+.hint {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+.hint code {
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 1px 5px;
+  font-size: 0.82rem;
+}
+
+/* ── Actions ─────────────────────────────────────────────────── */
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+button {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: filter 0.15s, background 0.2s, color 0.2s;
+}
+button:hover { filter: brightness(1.15); }
+button.secondary {
+  background: var(--border);
+  color: var(--text);
+}
+
+/* ── FNC warning ─────────────────────────────────────────────── */
+.fnc-warn {
+  background: #2a1800;
+  border: 1px solid var(--warn);
+  color: var(--warn);
+  border-radius: 5px;
+  padding: 7px 12px;
+  font-size: 0.8rem;
+  margin-bottom: 10px;
+}
+
+/* ── Edit mode banner ────────────────────────────────────────── */
+.edit-banner {
+  background: #1a1520;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  border-radius: 5px;
+  padding: 7px 12px;
+  font-size: 0.8rem;
+  margin-bottom: 10px;
+}
+
+/* ── HID info bar (KRO + modifier pills) ─────────────────────── */
+.hid-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.kro-info { font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
+.kro-info strong { color: var(--text); }
+
+.mod-pills { display: flex; gap: 4px; flex-wrap: wrap; }
+.pill {
+  padding: 2px 7px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-size: 0.7rem;
+  color: var(--muted);
+  background: var(--input-bg);
+  transition: background 0.1s, color 0.1s, border-color 0.1s;
+  user-select: none;
+}
+.pill.active {
+  background: #2a1060;
+  border-color: #9060e0;
+  color: #c090ff;
+}
+
+/* ── Row lit (key down) ──────────────────────────────────────── */
+#mapping-rows tr.lit td { background: #1e1800; }
+#mapping-rows tr.lit td input { border-color: var(--warn); }
+
+/* ── Utility ─────────────────────────────────────────────────── */
+.hidden { display: none !important; }
+
+/* ── Mapping table ───────────────────────────────────────────── */
+#mapping-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 12px;
+}
+th {
+  text-align: left;
+  padding: 5px 8px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+td {
+  padding: 3px 4px;
+  border-bottom: 1px solid #1c2035;
+}
+td input {
+  width: 100%;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text);
+  padding: 4px 7px;
+  font-size: 0.82rem;
+  outline: none;
+}
+td input:focus { border-color: var(--accent); }
+td input.kc-input { width: 52px; font-family: monospace; text-align: center; }
+td.lbl-cell { font-size: 0.8rem; color: var(--muted); padding: 0 8px; white-space: nowrap; }
+td.cmd-cell {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+/* Mode-dependent field groups */
+.f-once, .f-jog {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+.f-once .cmd-input { flex: 1; width: auto; }
+
+.f-step-only {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+/* Jog selects */
+.axis-sel, .dir-sel, .mode-sel {
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text);
+  font-size: 0.82rem;
+  padding: 3px 4px;
+  cursor: pointer;
+  outline: none;
+  flex-shrink: 0;
+}
+.axis-sel:focus, .dir-sel:focus, .mode-sel:focus { border-color: var(--accent); }
+.axis-sel { width: 44px; }
+.dir-sel  { width: 38px; }
+.mode-sel { width: 60px; }
+
+/* Jog numeric inputs */
+.step-inp, .feed-inp {
+  width: 62px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text);
+  font-size: 0.82rem;
+  padding: 4px 5px;
+  outline: none;
+  flex-shrink: 0;
+}
+.step-inp:focus, .feed-inp:focus { border-color: var(--accent); }
+
+/* Suggestion combo */
+.sugg-sel {
+  flex-shrink: 0;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  padding: 3px 4px;
+  cursor: pointer;
+  outline: none;
+  max-width: 110px;
+}
+.sugg-sel:focus { border-color: var(--accent); }
+
+td .del {
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 2px 6px;
+  transition: color 0.15s;
+}
+td .del:hover { color: var(--accent); }
+
+/* ── FNC response ────────────────────────────────────────────── */
+.fnc-response {
+  margin-top: 10px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: var(--ok);
+  white-space: pre-wrap;
+  word-break: break-all;
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+/* ── Toast ───────────────────────────────────────────────────── */
+#toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #253040;
+  color: var(--text);
+  padding: 9px 22px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+#toast.show { opacity: 1; }
+#toast.ok  { border-color: var(--ok);     color: var(--ok);     }
+#toast.err { border-color: var(--accent); color: var(--accent); }

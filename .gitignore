@@ -1,0 +1,5 @@
+.pio/
+config_backup.json
+.vscode/
+corpus/ch57x-keyboard-tool/
+data/config.json

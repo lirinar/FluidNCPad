@@ -1,0 +1,8 @@
+{
+    "module":
+{"led_enabled":true,"led_brightness":20,"led_pin":48,"hostname":"fluidncpad","ap_ssid":"FluidNCPad","ap_pass":""},
+"wifi":{"ssid":"your_network","password":"your_password"},
+"fluidnc":{"host":"192.168.1.x","port":80},
+"controller":{"repeat_enabled":false,"repeat_delay_ms":500,"repeat_rate_ms":100,"vid_filter":0,"pid_filter":0},
+"mapping":[]
+}

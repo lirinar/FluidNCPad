@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FluidNCPad</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <h1>⚙ FluidNCPad</h1>
+    <div id="statusbar">
+      <span id="st-wifi">WiFi: —</span>
+      <span id="st-fnc">FNC: —</span>
+      <span id="st-hid">HID: —</span>
+      <span id="st-map" title="Mapping entries in flash">📋 —</span>
+      <span id="st-key"></span>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button id="btn-save" onclick="saveAll()" title="Save all settings">Save</button>
+    <button class="secondary" onclick="exportConfig()" title="Export config">↓</button>
+    <button class="secondary" onclick="document.getElementById('import-input').click()" title="Import config">↑</button>
+    <input type="file" id="import-input" accept=".json" style="display:none" onchange="importConfig(event)">
+    <button id="btn-reboot" class="secondary" onclick="reboot()" title="Restart device">⟳</button>
+  </div>
+</header>
+
+<div id="reboot-banner" class="reboot-banner hidden">
+  ⚠ Restart required to apply network changes
+  <button onclick="reboot()">Restart now</button>
+</div>
+
+<nav>
+  <button class="tab active" data-tab="esp32">ESP32</button>
+  <button class="tab" data-tab="wifi">WiFi</button>
+  <button class="tab" data-tab="fluidnc">FluidNC</button>
+  <button class="tab" data-tab="keyboard">Keyboard</button>
+</nav>
+
+<main>
+
+<!-- ── ESP32 ───────────────────────────────────────────────── -->
+<section id="tab-esp32" class="panel active">
+  <h2>ESP32</h2>
+
+  <fieldset>
+    <legend>LED</legend>
+    <label>
+      <input type="checkbox" id="led-enabled">
+      <span>Enabled</span>
+    </label>
+    <label>
+      <span>Brightness</span>
+      <input type="range" id="led-brightness" min="1" max="255">
+      <span id="led-brightness-val" class="val">20</span>
+    </label>
+    <label><span>GPIO Pin</span>
+      <input type="number" id="led-pin" min="-1" max="48" value="48">
+      <span class="unit">-1 = no LED</span></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Device</legend>
+    <label><span>Hostname</span>
+      <input type="text" id="hostname" placeholder="fluidncpad"></label>
+  </fieldset>
+</section>
+
+<!-- ── WiFi ───────────────────────────────────────────────── -->
+<section id="tab-wifi" class="panel">
+  <h2>WiFi</h2>
+
+  <fieldset>
+    <legend>Access Point (AP)</legend>
+    <label><span>AP SSID</span>
+      <input type="text" id="ap-ssid" placeholder="FluidNCPad"></label>
+    <label><span>AP Password</span>
+      <input type="text" id="ap-pass" placeholder="empty = open  (≥ 8 chars if set)"></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Station (STA)</legend>
+    <label><span>SSID</span>
+      <input type="text" id="wifi-ssid" placeholder="Your WiFi network"></label>
+    <label><span>Password</span>
+      <input type="password" id="wifi-pass"></label>
+  </fieldset>
+</section>
+
+<!-- ── FluidNC ────────────────────────────────────────────── -->
+<section id="tab-fluidnc" class="panel">
+  <h2>FluidNC</h2>
+
+  <fieldset>
+    <legend>WebSocket Connection</legend>
+    <label><span>Host / IP</span>
+      <input type="text" id="fnc-host" placeholder="192.168.1.x"></label>
+    <label><span>Port</span>
+      <input type="number" id="fnc-port" min="1" max="65535" value="80"></label>
+    <label><span>Poll interval</span>
+      <input type="number" id="fnc-poll" min="0" max="10000" value="500">
+      <span class="unit">ms (0 = off)</span></label>
+  </fieldset>
+
+  <div class="hint">
+    FluidNC v4+ listens on port <code>80</code> (WebSocket).
+    The address must be reachable from this module (same WiFi network).
+  </div>
+
+  <div class="actions">
+    <button class="secondary" onclick="fncTest()">Test ($#)</button>
+  </div>
+
+  <pre id="fnc-response" class="fnc-response hidden"></pre>
+</section>
+
+<!-- ── Keyboard ───────────────────────────────────────────── -->
+<section id="tab-keyboard" class="panel">
+  <h2>Keyboard</h2>
+
+  <fieldset>
+    <legend>USB Device Filter (0000 = accept all)</legend>
+    <label><span>VID (hex)</span>
+      <input type="text" id="vid-filter" placeholder="0000" maxlength="4" class="mono"></label>
+    <label><span>PID (hex)</span>
+      <input type="text" id="pid-filter" placeholder="0000" maxlength="4" class="mono"></label>
+  </fieldset>
+
+  <!-- FNC warning -->
+  <div id="fnc-warn" class="fnc-warn hidden">
+    ⚠ FluidNC not connected — commands will not be sent
+  </div>
+
+  <!-- Edit mode banner -->
+  <div id="edit-banner" class="edit-banner hidden">
+    ✏ EDIT MODE — FNC blocked — press a key to map it — saved to flash, no reboot needed
+  </div>
+
+  <!-- HID info bar: KRO + modifier pills -->
+  <div class="hid-bar">
+    <span class="kro-info">KRO: <strong id="kro-val">—</strong> simultaneous keys</span>
+    <span class="mod-pills">
+      <span class="pill" id="mod-lctrl"  data-bit="0">L-Ctrl</span>
+      <span class="pill" id="mod-lshift" data-bit="1">L-Shift</span>
+      <span class="pill" id="mod-lalt"   data-bit="2">L-Alt</span>
+      <span class="pill" id="mod-lgui"   data-bit="3">L-GUI</span>
+      <span class="pill" id="mod-rctrl"  data-bit="4">R-Ctrl</span>
+      <span class="pill" id="mod-rshift" data-bit="5">R-Shift</span>
+      <span class="pill" id="mod-ralt"   data-bit="6">R-Alt</span>
+      <span class="pill" id="mod-rgui"   data-bit="7">R-GUI</span>
+    </span>
+  </div>
+
+  <table id="mapping-table">
+    <thead>
+      <tr>
+        <th>Keycode</th>
+        <th>Key</th>
+        <th>FluidNC Command</th>
+        <th class="edit-only"></th>
+      </tr>
+    </thead>
+    <tbody id="mapping-rows"></tbody>
+  </table>
+
+  <!-- Normal mode actions -->
+  <div class="actions" id="act-normal">
+    <button class="secondary" onclick="toggleEditMode()">✏ Edit</button>
+  </div>
+  <!-- Edit mode actions -->
+  <div class="actions hidden" id="act-edit">
+    <button class="secondary" onclick="addMappingRow()">+ Add</button>
+    <button class="secondary" onclick="toggleEditMode()">✓ Done</button>
+  </div>
+</section>
+
+</main>
+
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+[
+  {
+    "group": "Standard",
+    "items": [
+      { "label": "Home",           "mode": "once", "cmd": "$H"   },
+      { "label": "Unlock ($X)",    "mode": "once", "cmd": "$X"   },
+      { "label": "Check Mode",     "mode": "once", "cmd": "$C"   },
+      { "label": "Get Offsets",    "mode": "once", "cmd": "$#"   }
+    ]
+  },
+  {
+    "group": "Realtime",
+    "items": [
+      { "label": "Feed Hold",      "mode": "once", "cmd": "!"      },
+      { "label": "Cycle Start",    "mode": "once", "cmd": "~"      },
+      { "label": "Reset",          "mode": "once", "cmd": "\\x18"  },
+      { "label": "Jog Cancel",     "mode": "once", "cmd": "\\x85"  },
+      { "label": "Safety Door",    "mode": "once", "cmd": "\\x84"  },
+      { "label": "Feed +10%",      "mode": "once", "cmd": "\\x91"  },
+      { "label": "Feed −10%", "mode": "once", "cmd": "\\x92"  },
+      { "label": "Feed +1%",       "mode": "once", "cmd": "\\x93"  },
+      { "label": "Feed −1%",  "mode": "once", "cmd": "\\x94"  },
+      { "label": "Feed → 100%","mode": "once", "cmd": "\\x90" },
+      { "label": "Rapid → 100%","mode":"once", "cmd": "\\x95" },
+      { "label": "Rapid → 50%", "mode":"once", "cmd": "\\x96" },
+      { "label": "Rapid → 25%", "mode":"once", "cmd": "\\x97" },
+      { "label": "Spindle +10%",   "mode": "once", "cmd": "\\x9A"  },
+      { "label": "Spindle −10%","mode":"once", "cmd": "\\x9B"  },
+      { "label": "Spindle +1%",    "mode": "once", "cmd": "\\x9C"  },
+      { "label": "Spindle −1%","mode": "once", "cmd": "\\x9D"  },
+      { "label": "Spindle → 100%","mode":"once","cmd":"\\x99"  },
+      { "label": "Spindle Stop",   "mode": "once", "cmd": "\\x9E"  },
+      { "label": "Coolant Flood",  "mode": "once", "cmd": "\\xA0"  },
+      { "label": "Coolant Mist",   "mode": "once", "cmd": "\\xA1"  },
+      { "label": "Macro 0",        "mode": "once", "cmd": "\\x87"  },
+      { "label": "Macro 1",        "mode": "once", "cmd": "\\x88"  },
+      { "label": "Macro 2",        "mode": "once", "cmd": "\\x89"  },
+      { "label": "Macro 3",        "mode": "once", "cmd": "\\x8A"  }
+    ]
+  },
+  {
+    "group": "Step Jog",
+    "items": [
+      { "label": "Step +X", "mode": "step", "axis": "X", "dir":  1, "step": 1.0, "feed": 1000 },
+      { "label": "Step −X", "mode": "step", "axis": "X", "dir": -1, "step": 1.0, "feed": 1000 },
+      { "label": "Step +Y", "mode": "step", "axis": "Y", "dir":  1, "step": 1.0, "feed": 1000 },
+      { "label": "Step −Y", "mode": "step", "axis": "Y", "dir": -1, "step": 1.0, "feed": 1000 },
+      { "label": "Step +Z", "mode": "step", "axis": "Z", "dir":  1, "step": 0.1, "feed": 500  },
+      { "label": "Step −Z", "mode": "step", "axis": "Z", "dir": -1, "step": 0.1, "feed": 500  },
+      { "label": "Step +A", "mode": "step", "axis": "A", "dir":  1, "step": 1.0, "feed": 1000 },
+      { "label": "Step −A", "mode": "step", "axis": "A", "dir": -1, "step": 1.0, "feed": 1000 }
+    ]
+  },
+  {
+    "group": "Cont Jog",
+    "items": [
+      { "label": "Cont +X", "mode": "cont", "axis": "X", "dir":  1, "feed": 3000 },
+      { "label": "Cont −X", "mode": "cont", "axis": "X", "dir": -1, "feed": 3000 },
+      { "label": "Cont +Y", "mode": "cont", "axis": "Y", "dir":  1, "feed": 3000 },
+      { "label": "Cont −Y", "mode": "cont", "axis": "Y", "dir": -1, "feed": 3000 },
+      { "label": "Cont +Z", "mode": "cont", "axis": "Z", "dir":  1, "feed": 1000 },
+      { "label": "Cont −Z", "mode": "cont", "axis": "Z", "dir": -1, "feed": 1000 },
+      { "label": "Cont +A", "mode": "cont", "axis": "A", "dir":  1, "feed": 3000 },
+      { "label": "Cont −A", "mode": "cont", "axis": "A", "dir": -1, "feed": 3000 }
+    ]
+  }
+]
